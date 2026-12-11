@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+_local
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
+scripts
+requirements-dev.txt
+*.log
+node_modules

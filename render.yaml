@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: live-telemetry-dashboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "7860"
