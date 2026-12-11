@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="A synthetic telemetry lab: live WebSockets, sensor charts, and visible data-quality checks.">
+  <title>Live Telemetry Dashboard · Koteswararao Kanaparthi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101719'/%3E%3Cpath d='M8 34h12l7-17 10 31 7-14h12' fill='none' stroke='%236ee7b7' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/chart.umd.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="intro-modal" class="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro-card">
+      <p class="intro-eyebrow">FROM THE BUILDER</p>
+      <h2 id="intro-title">A quick note from Koteswararao</h2>
+      <p>Hi — I'm <strong>Koteswararao Kanaparthi</strong>. This Live Telemetry Dashboard is my portfolio demo of streaming synthetic sensors, validating every reading before the charts, and recovering with offline replay when the live host sleeps.</p>
+      <p>Try <strong>Stop stream</strong> (online drops after ~5s), change the device count, then switch to <strong>Recorded replay</strong> if you want a backend-free walkthrough. All data is synthetic — no real devices or private data.</p>
+      <button type="button" id="intro-dismiss" class="button primary">Got it — open the dashboard</button>
+    </div>
+  </div>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Telemetry home"><span class="brand-icon">⌁</span> SIGNAL<span class="brand-dot">/</span></a>
+    <div class="workspace">SYNTHETIC SYSTEMS LAB</div>
+    <a class="nav active" href="#overview"><span>▦</span> Overview <span class="nav-dot"></span></a>
+    <a class="nav" href="#signals"><span>∿</span> Sensor signals</a>
+    <a class="nav" href="#quality"><span>◇</span> Data quality</a>
+    <div class="sidebar-note"><span class="tiny-dot"></span> All data is synthetic.<br>No real devices. No private data.</div>
+    <div class="author">BUILT BY<br><strong>Koteswararao Kanaparthi</strong><span>Software Engineer · ML, data & cloud</span></div>
+  </aside>
+  <main id="overview">
+    <header>
+      <div class="breadcrumb">PROJECTS <span>/</span> LIVE TELEMETRY</div>
+      <div class="top-meta"><span class="version">v1.0</span><span class="badge">PORTFOLIO PROJECT</span></div>
+    </header>
+    <section class="page-title">
+      <div><div class="eyebrow"><span class="tiny-dot"></span> OBSERVE. VALIDATE. UNDERSTAND.</div><h1>Live telemetry<span>.</span></h1><p>A live pulse of synthetic devices. Every reading checked before it reaches a chart.</p></div>
+      <div class="status-wrap"><span id="connection" class="status reconnecting" role="status" aria-live="polite">Connecting</span><span id="last-update">Waiting for first frame</span></div>
+    </section>
+    <section class="control-bar" aria-label="Simulation controls">
+      <div class="mode-control"><label for="mode">DATA SOURCE</label><select id="mode"><option value="live">Live simulation</option><option value="replay">Recorded replay</option></select></div>
+      <div class="device-control"><label for="device-count">DEVICES</label><input id="device-count" type="number" min="1" max="1000" value="300"><button id="apply" class="button subtle">Apply</button></div>
+      <div class="control-spacer"></div>
+      <span id="source-note">1 second cadence · per-browser session</span>
+      <button id="toggle" class="button primary" disabled>Stop stream</button>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="metrics" aria-label="Stream metrics">
+      <article class="metric"><div class="metric-label">Devices online <span class="metric-symbol">◉</span></div><div class="metric-value"><span id="online">—</span><span class="metric-denominator" id="configured">/ 300</span></div><div class="metric-foot"><span class="tiny-dot"></span> Seen within the last 5 seconds</div></article>
+      <article class="metric"><div class="metric-label">Accepted this tick <span class="metric-symbol">↗</span></div><div class="metric-value"><span id="rate">—</span><span class="metric-unit">readings</span></div><div class="metric-foot">Observed batch count, not a benchmark</div></article>
+      <article class="metric"><div class="metric-label">Quality pass rate <span class="metric-symbol">◇</span></div><div class="metric-value"><span id="pass-rate">—</span><span class="metric-unit">%</span></div><div class="metric-foot"><span id="accepted">0</span> accepted this session</div></article>
+      <article class="metric"><div class="metric-label">Rejected readings <span class="metric-symbol amber">⊘</span></div><div class="metric-value amber" id="rejected">—</div><div class="metric-foot">Filtered out before aggregation</div></article>
+    </section>
+    <section id="signals">
+      <div class="section-heading"><h2>Sensor signals <span class="subtle-text">/ fleet averages</span></h2><span class="window-label"><span class="tiny-dot"></span> LAST 60 TICKS</span></div>
+      <div class="charts">
+        <article class="panel chart-panel"><div class="chart-top"><span><i class="legend-dot mint"></i> Temperature</span><span class="sensor-tag">THERMAL</span></div><div class="sensor-value"><span id="temperature-value">—</span><span>°C</span><small id="temperature-online">0 online</small></div><div class="canvas-wrap"><canvas id="temperature-chart" role="img" aria-label="Average temperature over the last 60 ticks"></canvas></div><div class="chart-footer"><span>Validated readings only</span><span>−40 → 125 °C</span></div></article>
+        <article class="panel chart-panel"><div class="chart-top"><span><i class="legend-dot blue"></i> Vibration</span><span class="sensor-tag">MOTION</span></div><div class="sensor-value"><span id="vibration-value">—</span><span>mm/s</span><small id="vibration-online">0 online</small></div><div class="canvas-wrap"><canvas id="vibration-chart" role="img" aria-label="Average vibration over the last 60 ticks"></canvas></div><div class="chart-footer"><span>Validated readings only</span><span>0 → 50 mm/s</span></div></article>
+        <article class="panel chart-panel"><div class="chart-top"><span><i class="legend-dot purple"></i> Pressure</span><span class="sensor-tag">PRESSURE</span></div><div class="sensor-value"><span id="pressure-value">—</span><span>kPa</span><small id="pressure-online">0 online</small></div><div class="canvas-wrap"><canvas id="pressure-chart" role="img" aria-label="Average pressure over the last 60 ticks"></canvas></div><div class="chart-footer"><span>Validated readings only</span><span>80 → 1,200 kPa</span></div></article>
+      </div>
+    </section>
+    <section class="bottom-grid">
+      <article class="panel quality-panel" id="quality">
+        <div class="panel-heading"><h2>Data quality</h2><span class="badge">PANDAS + NUMPY</span></div>
+        <p class="panel-description">Bad readings do not get a vote. Rejections are counted once, in the order below.</p>
+        <div class="quality-row"><span class="reason-icon">01</span><div><strong>Missing / malformed</strong><small>Required fields, numeric values & known sensor</small></div><div class="quality-track"><span id="missing-bar"></span></div><span id="missing-count" class="reason-count">0</span></div>
+        <div class="quality-row"><span class="reason-icon">02</span><div><strong>Out of range</strong><small>Outside sensor limits or non-finite value</small></div><div class="quality-track"><span id="out_of_range-bar"></span></div><span id="out_of_range-count" class="reason-count">0</span></div>
+        <div class="quality-row"><span class="reason-icon">03</span><div><strong>Duplicated</strong><small>Event ID already seen · bounded memory</small></div><div class="quality-track"><span id="duplicated-bar"></span></div><span id="duplicated-count" class="reason-count">0</span></div>
+        <div class="quality-row"><span class="reason-icon">04</span><div><strong>Late / clock skew</strong><small>Older than 10 s or more than 2 s ahead</small></div><div class="quality-track"><span id="late-bar"></span></div><span id="late-count" class="reason-count">0</span></div>
+        <div class="quality-summary"><span id="raw-total">0 readings inspected</span><span>Session totals</span></div>
+      </article>
+      <article class="panel activity-panel"><div class="panel-heading"><h2>Stream activity</h2><span class="activity-icon">↙</span></div><p class="panel-description">Connection events and simulation state.</p><ol id="activity" aria-live="polite"></ol><div class="demo-tip"><strong>TRY THIS</strong><p>Stop the live stream. Watch the online counter reach zero after 5 seconds. Then start it again.</p></div></article>
+    </section>
+    <footer><span>Live Telemetry Dashboard <span class="footer-slash">/</span> FastAPI · WebSocket · Chart.js</span><span>Synthetic by design. Transparent by default.</span></footer>
+  </main>
+</body>
+</html>
