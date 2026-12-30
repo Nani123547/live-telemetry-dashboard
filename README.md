@@ -10,10 +10,26 @@ A real-time synthetic sensor dashboard that makes data quality as visible as the
 
 **By Koteswararao Kanaparthi · Software Engineer · ML, data and cloud systems**
 
-- Live demo: Open(https://live-telemetry-dashboard.onrender.com/)
-- Static replay backup: **REPLAY_LINK_TODO** (`https://<TODO>.github.io/live-telemetry-dashboard/?mode=replay`)
-- Screenshot / GIF: **SCREENSHOT_GIF_TODO** — add a capture of this project's synthetic demo.
-- GitHub username: **TODO**
+- **Live demo:** https://live-telemetry-dashboard.onrender.com/ (free hosting, so the first load after idle may be slow)
+- **Recorded replay:** choose **Recorded replay** in the **Data source** menu
+- **GitHub:** [Nani123547](https://github.com/Nani123547)
+
+## Screenshots
+
+### Overview
+Connection status, stream controls and headline quality metrics.
+
+![Dashboard overview with stream controls, devices online, pass rate and rejected readings](docs/screenshots/overview.png)
+
+### Sensor signals
+Fleet averages for temperature, vibration and pressure, built from validated readings only.
+
+![Temperature, vibration and pressure charts](docs/screenshots/sensor-signals.png)
+
+### Data quality and stream activity
+Rejections by reason, alongside connection and simulation events.
+
+![Rejection counts by reason and the stream activity log](docs/screenshots/data-quality.png)
 
 ## Features
 - Temperature, vibration and pressure simulation: 300 devices by default, configurable from 1 to 1,000. This is a configuration limit, not a throughput claim.
@@ -79,8 +95,6 @@ Regenerate the recorded sample with `python scripts/record_sample.py` using your
 ## Deployment
 **Preferred free live host: Render Free (Docker).** GitHub Pages hosts the static replay. Hugging Face Spaces are optional only if your account already has free Docker eligibility; this project does not require HF.
 
-Replace README link placeholders only after you verify each URL.
-
 ### Render Free — live WebSocket backend
 1. Push this repo to public GitHub (`main`).
 2. [Render](https://dashboard.render.com) → **New → Web Service** → connect the repo.
@@ -107,6 +121,7 @@ Provider refs: [Render Free](https://render.com/docs/free), [Pages workflows](ht
 app/                  FastAPI endpoint, simulator, validator, session aggregation
 web/                  Dashboard, recorded sample, vendored Chart.js and its license
 tests/                pytest unit and WebSocket integration tests
+docs/screenshots/         README images
 scripts/record_sample.py  Reproducible synthetic sample exporter
 .github/workflows/    Tests and static Pages deployment
 Dockerfile            Docker Space / Render container, port 7860
