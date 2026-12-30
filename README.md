@@ -10,7 +10,7 @@ A real-time synthetic sensor dashboard that makes data quality as visible as the
 
 **By Koteswararao Kanaparthi · Software Engineer · ML, data and cloud systems**
 
-- Live demo: **LIVE_LINK_TODO**
+- Live demo: Open(https://live-telemetry-dashboard.onrender.com/)
 - Static replay backup: **REPLAY_LINK_TODO** (`https://<TODO>.github.io/live-telemetry-dashboard/?mode=replay`)
 - Screenshot / GIF: **SCREENSHOT_GIF_TODO** — add a capture of this project's synthetic demo.
 - GitHub username: **TODO**
